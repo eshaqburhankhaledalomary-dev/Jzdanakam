@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="جزدانەکەم" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <title>جزدانەکەم</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 90px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-top: 6px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .rate-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+
+    .rate-box input {
+      width: 78px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 6px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .stat-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.05rem;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06281e;
+    }
+
+    .btn-primary:active {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      padding: 10px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #06281e;
+      border-color: transparent;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tx-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tx-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .tx-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tx-right {
+      text-align: left;
+    }
+
+    .tx-amount {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .amount-expense { color: var(--danger); }
+    .amount-income { color: var(--accent); }
+    .amount-debt { color: var(--warning); }
+
+    .del-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 2px 4px;
+      margin-top: 4px;
+    }
+
+    .backup-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 12px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="brand">
+        <img src="icon.png" alt="جزدانەکەم" onerror="this.style.display='none'" />
+        <h1>جزدانەکەم</h1>
+      </div>
+      <div class="rate-box">
+        <span>$100 =</span>
+        <input id="usdRate" type="number" inputmode="decimal" lang="en" step="100" value="150000" />
+      </div>
+    </header>
+
+    <div class="summary-grid">
+      <div class="stat-card">
+        <div class="stat-label">کۆی خەرجی (IQD)</div>
+        <div class="stat-value amount-expense" id="totalExpenseIQD">0</div>
+        <div class="stat-sub" id="totalExpenseUSD">≈ $0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">کۆی داهات (IQD)</div>
+        <div class="stat-value amount-income" id="totalIncomeIQD">0</div>
+        <div class="stat-sub" id="totalIncomeUSD">≈ $0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">باڵانسی ئێستا</div>
+        <div class="stat-value" id="balanceIQD">0</div>
+        <div class="stat-sub" id="balanceUSD">≈ $0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">قەرزی سەر من / لای خەڵک</div>
+        <div class="stat-value amount-debt" id="netDebtIQD">0</div>
+        <div class="stat-sub" id="netDebtUSD">≈ $0.00</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>تۆمارکردنی مامەڵەی نوێ</h2>
+      <form id="txForm">
+        <div class="row-2 form-group">
+          <div>
+            <label for="txType">جۆر</label>
+            <select id="txType">
+              <option value="expense">خەرجی</option>
+              <option value="income">داهات</option>
+              <option value="debt_owed">قەرز (لەسەر منە)</option>
+              <option value="debt_lent">قەرز (لای خەڵکە)</option>
+            </select>
+          </div>
+          <div>
+            <label for="txCurrency">دراو</label>
+            <select id="txCurrency">
+              <option value="IQD">دینار (IQD)</option>
+              <option value="USD">دۆلار (USD)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="txAmount">بڕی پارە</label>
+          <input id="txAmount" type="number" inputmode="decimal" lang="en" step="any" placeholder="بۆ نموونە: 25000 یان 50" required />
+        </div>
+
+        <div class="form-group">
+          <label for="txNote">تێبینی / ناونیشان</label>
+          <input id="txNote" type="text" placeholder="بۆ نموونە: خواردن، بەنزین، قەرزی فڵان..." required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">پاشەکەوتکردن</button>
+      </form>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-filter="all">هەموو</button>
+      <button class="tab-btn" data-filter="expense">خەرجی</button>
+      <button class="tab-btn" data-filter="income">داهات</button>
+      <button class="tab-btn" data-filter="debt">قەرز</button>
+    </div>
+
+    <div id="txList" class="item-list"></div>
+
+    <div class="card" style="margin-top: 16px;">
+      <h2>باکئەپ و گەڕاندنەوە</h2>
+      <div class="backup-bar">
+        <button type="button" class="btn btn-secondary" id="exportBtn">داگرتنی باکئەپ (JSON)</button>
+        <button type="button" class="btn btn-secondary" id="importTriggerBtn">گەڕاندنەوەی باکئەپ</button>
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none;" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'jzdankam_app_v1';
+    const RATE_KEY = 'jzdankam_usd100_rate_v1';
+
+    let state = loadState();
+    let currentFilter = 'all';
+
+    const usdRateInput = document.getElementById('usdRate');
+    const txForm = document.getElementById('txForm');
+    const txList = document.getElementById('txList');
+
+    usdRateInput.value = loadRate();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadRate() {
+      const saved = Number(localStorage.getItem(RATE_KEY));
+      return saved > 0 ? saved : 150000;
+    }
+
+    function getRatePerDollar() {
+      const hundredRate = Number(usdRateInput.value);
+      const validHundred = hundredRate > 0 ? hundredRate : 150000;
+      localStorage.setItem(RATE_KEY, String(validHundred));
+      return validHundred / 100;
+    }
+
+    function toIQD(amount, currency) {
+      const rate = getRatePerDollar();
+      return currency === 'USD' ? amount * rate : amount;
+    }
+
+    function formatIQD(num) {
+      return Math.round(num).toLocaleString('en-US') + ' د.ع';
+    }
+
+    function formatUSD(iqdNum) {
+      const rate = getRatePerDollar();
+      const usd = iqdNum / rate;
+      const sign = usd < 0 ? '-' : '';
+      return sign + '$' + Math.abs(usd).toFixed(2);
+    }
+
+    function typeLabel(type) {
+      const map = {
+        expense: 'خەرجی',
+        income: 'داهات',
+        debt_owed: 'قەرز لەسەر من',
+        debt_lent: 'قەرز لای خەڵک'
+      };
+      return map[type] || type;
+    }
+
+    function renderSummary() {
+      let expIQD = 0;
+      let incIQD = 0;
+      let debtOwedIQD = 0;
+      let debtLentIQD = 0;
+
+      for (const item of state) {
+        const iqd = toIQD(Number(item.amount) || 0, item.currency);
+        if (item.type === 'expense') expIQD += iqd;
+        else if (item.type === 'income') incIQD += iqd;
+        else if (item.type === 'debt_owed') debtOwedIQD += iqd;
+        else if (item.type === 'debt_lent') debtLentIQD += iqd;
+      }
+
+      const balanceIQD = incIQD - expIQD;
+      const netDebtIQD = debtLentIQD - debtOwedIQD;
+
+      document.getElementById('totalExpenseIQD').textContent = formatIQD(expIQD);
+      document.getElementById('totalExpenseUSD').textContent = '≈ ' + formatUSD(expIQD);
+
+      document.getElementById('totalIncomeIQD').textContent = formatIQD(incIQD);
+      document.getElementById('totalIncomeUSD').textContent = '≈ ' + formatUSD(incIQD);
+
+      const balEl = document.getElementById('balanceIQD');
+      balEl.textContent = formatIQD(balanceIQD);
+      balEl.className = 'stat-value ' + (balanceIQD >= 0 ? 'amount-income' : 'amount-expense');
+      document.getElementById('balanceUSD').textContent = '≈ ' + formatUSD(balanceIQD);
+
+      document.getElementById('netDebtIQD').textContent = formatIQD(netDebtIQD);
+      document.getElementById('netDebtUSD').textContent = '≈ ' + formatUSD(netDebtIQD);
+    }
+
+    function renderList() {
+      const filtered = state.filter((item) => {
+        if (currentFilter === 'all') return true;
+        if (currentFilter === 'debt') return item.type === 'debt_owed' || item.type === 'debt_lent';
+        return item.type === currentFilter;
+      });
+
+      if (filtered.length === 0) {
+        txList.innerHTML = '<div class="empty-state">هیچ تۆمارێک نییە بۆ پیشاندان.</div>';
+        return;
+      }
+
+      txList.innerHTML = filtered
+        .slice()
+        .reverse()
+        .map((item) => {
+          const amountDisplay =
+            item.currency === 'USD'
+              ? '$' + Number(item.amount).toLocaleString('en-US', { maximumFractionDigits: 2 })
+              : Number(item.amount).toLocaleString('en-US') + ' د.ع';
+
+          const colorClass =
+            item.type === 'income'
+              ? 'amount-income'
+              : item.type === 'expense'
+              ? 'amount-expense'
+              : 'amount-debt';
+
+          return `
+            <div class="tx-item">
+              <div>
+                <div class="tx-title">${escapeHtml(item.note)}</div>
+                <div class="tx-meta">${typeLabel(item.type)} • ${escapeHtml(item.date)}</div>
+              </div>
+              <div class="tx-right">
+                <div class="tx-amount ${colorClass}">${amountDisplay}</div>
+                <button class="del-btn" onclick="deleteTx('${item.id}')">سڕینەوە</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+    }
+
+    window.deleteTx = function (id) {
+      state = state.filter((item) => item.id !== id);
+      saveState();
+      renderAll();
+    };
+
+    function renderAll() {
+      renderSummary();
+      renderList();
+    }
+
+    txForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const type = document.getElementById('txType').value;
+      const currency = document.getElementById('txCurrency').value;
+      const amount = parseFloat(document.getElementById('txAmount').value);
+      const note = document.getElementById('txNote').value.trim();
+
+      if (!amount || amount <= 0 || !note) return;
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-GB') + ' ' + now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+      state.push({
+        id: String(Date.now()) + '_' + Math.random().toString(36).slice(2, 6),
+        type,
+        currency,
+        amount,
+        note,
+        date: dateStr
+      });
+
+      saveState();
+      txForm.reset();
+      document.getElementById('txType').value = type;
+      document.getElementById('txCurrency').value = currency;
+      renderAll();
+    });
+
+    usdRateInput.addEventListener('input', renderAll);
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderList();
+      });
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), items: state }, null, 2)], {
+        type: 'application/json'
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'jzdankam-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    const importFile = document.getElementById('importFile');
+    document.getElementById('importTriggerBtn').addEventListener('click', () => importFile.click());
+
+    importFile.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const list = Array.isArray(parsed) ? parsed : parsed.items;
+          if (!Array.isArray(list)) throw new Error('Invalid format');
+          state = list;
+          saveState();
+          renderAll();
+          alert('باکئەپەکە بە سەرکەوتوویی گەڕێندرایەوە.');
+        } catch {
+          alert('فایلەکە گونجاو نییە.');
+        }
+      };
+      reader.readAsText(file);
+      importFile.value = '';
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
